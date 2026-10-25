@@ -1,7 +1,8 @@
 // Desktop tests for the calibration table (issue #4)
-// Run from the repo root:
-//   g++ -std=c++17 -Wall -I firmware/sun_sensor tests/test_calibration.cpp -o test_calibration
-//   ./test_calibration
+// Run from the repo root (see tests/README.md):
+//   mkdir -p build
+//   g++ -std=c++17 -Wall -I firmware/sun_sensor tests/test_calibration.cpp -o build/test_calibration
+//   ./build/test_calibration
 
 #include <cmath>
 #include <cstdio>
