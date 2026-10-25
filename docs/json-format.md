@@ -11,14 +11,16 @@ One record is one result from a rotate-to-zero run (#14). The ESP32 builds it an
 | `schema_version` | integer | | Version of this format. Starts at `1`. Goes up if fields change, so old and new records can be told apart |
 | `time_utc` | string | ISO 8601 UTC, like `2026-10-25T18:30:00Z` | When both sensors read equal (rotate to zero finished). Comes from NTP (#11) |
 | `tower_id` | string | | Which tower the tool is clipped to. Entered by the technician |
+| `device_id` | string | MAC address, like `24:6F:28:00:00:01` | Which sensor tool made the record. Read from the ESP32, so it never has to be typed in |
+| `firmware_version` | string | release tag, like `v1.0` | Which version of our code made the record, so Janta can match a bug to a version |
 | `latitude_deg` | number | decimal degrees, north is positive | Where the tower is |
 | `longitude_deg` | number | decimal degrees, east is positive (Dallas is negative) | Where the tower is |
 | `panel_angle_deg` | number or `null` | degrees | Panel angle when both sensors read equal |
 | `sun_angle_deg` | number or `null` | degrees | Angle the panel should be at, computed from latitude, longitude, and time (#5) |
-| `offset_deg` | number or `null` | degrees | `panel_angle_deg - sun_angle_deg`. How far off the tracker's home position is |
+| `offset_deg` | number or `null` | degrees | `sun_angle_deg - panel_angle_deg`. The correction: how many degrees to rotate the panel so it points at the sun. Positive means rotate toward positive angles |
 | `status` | string | see below | Whether the result can be trusted |
-| `sensor_a_raw` | integer | ADC counts, 0 to 4095 | Sensor A (west) reading at the end of the run |
-| `sensor_b_raw` | integer | ADC counts, 0 to 4095 | Sensor B (east) reading at the end of the run |
+| `sensor_a_raw` | integer | ADC counts, 0 to 4095 | Sensor A (right side, GPIO 34) reading at the end of the run |
+| `sensor_b_raw` | integer | ADC counts, 0 to 4095 | Sensor B (left side, GPIO 35) reading at the end of the run |
 
 ### Rules
 
@@ -37,7 +39,7 @@ One record is one result from a rotate-to-zero run (#14). The ESP32 builds it an
 | `OUT_OF_RANGE` | The ratio was outside the calibration table (#4) |
 | `NO_ZERO_FOUND` | Hit the max number of steps without reaching zero (#14) |
 
-These should match the status names the firmware prints over serial (#8), so one list can be shared.
+The firmware uses this one shared list everywhere, including the serial output (#8).
 
 ## Example records
 
@@ -50,11 +52,13 @@ A good result:
   "schema_version": 1,
   "time_utc": "2026-10-25T18:30:00Z",
   "tower_id": "TEST-PANEL-1",
+  "device_id": "24:6F:28:00:00:01",
+  "firmware_version": "v1.0",
   "latitude_deg": 32.98583,
   "longitude_deg": -96.75006,
   "panel_angle_deg": 12.40,
   "sun_angle_deg": 14.10,
-  "offset_deg": -1.70,
+  "offset_deg": 1.70,
   "status": "OK",
   "sensor_a_raw": 2041,
   "sensor_b_raw": 2038
@@ -68,6 +72,8 @@ A failed run (cloud passed over):
   "schema_version": 1,
   "time_utc": "2026-10-25T18:42:10Z",
   "tower_id": "TEST-PANEL-1",
+  "device_id": "24:6F:28:00:00:01",
+  "firmware_version": "v1.0",
   "latitude_deg": 32.98583,
   "longitude_deg": -96.75006,
   "panel_angle_deg": null,
@@ -79,8 +85,10 @@ A failed run (cloud passed over):
 }
 ```
 
-## Open questions
+## Decisions
 
-- Does Janta want any other fields, like a device ID (the ESP32's MAC address) or the firmware version?
-- Should the offset be `panel - sun` (as above) or `sun - panel`? It only flips the sign, but Janta should know which one it is
-- One record per S3 file, or many records per file? That is up to the upload method in #12
+Answers from the review on #23, kept here for reference when we work on the upload (#12).
+
+- **Other fields:** We can add both the Device ID and Firmware version, it will help Janta a lot with bugs.
+- **Offset sign:** We can use the correction (sun - panel). That way someone using it knows they have to move it x degrees. The most important thing here is to just say exactly what the degree is showing so the person operating it understands.
+- **Records per file:** One record per file should be easier to handle for now, we can discuss more when we work on the upload issue.
