@@ -2,9 +2,9 @@
 
 #include "config.h"
 #if __has_include("test_cases.h")
-  #include "test_cases.h"
+  #include "testcases.h"
 #else
-  #include "../../test-data/test_cases.h"
+  #include "../../test-data/testcases.h"
 #endif
 
 // Making these variables global so other .ino files can access it
