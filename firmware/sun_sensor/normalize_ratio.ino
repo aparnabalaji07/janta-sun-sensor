@@ -1,7 +1,11 @@
 // Normalized Differential Ratio of 2 Photodiodes to Eliminate Everything but Intensity
 
 #include "config.h"
-#include "test_cases.h"
+#if __has_include("test_cases.h")
+  #include "test_cases.h"
+#else
+  #include "../../test-data/test_cases.h"
+#endif
 
 // Making these variables global so other .ino files can access it
 
@@ -59,17 +63,13 @@ double updateRatio() {
     //
     state_of_sensors = "TOO_DARK";
     ratio = 0.0;
-    Serial.print("Sensors are too dark");
-    return NAN;
     //
   } else if (left >= HIGHER_THRESHOLD || right >= HIGHER_THRESHOLD) {
     //
     state_of_sensors = "SATURATED";
     ratio = 0.0;
-    Serial.print("Sensors are saturated");
-    return NAN;
-    // 
-  } else {
+    //
+  } else{
     //
     state_of_sensors = "NORMAL";
     //
@@ -77,6 +77,7 @@ double updateRatio() {
   // Taking the normalized ratio of our sensor data, when ratio is positive that means left is brighter, when it's negative that means right is brighter
   if(state_of_sensors == "NORMAL") {
     ratio = (left - right) / (right + left);
-    return ratio;
   }
+
+  return ratio;
 }
