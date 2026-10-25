@@ -13,3 +13,7 @@ constexpr int ADC_SAMPLES = 10;
 
 // Stability detection
 constexpr unsigned long STEADY_TIME_MS = 1000;
+
+// Thesholds to check if sensors values are valid
+constexpr int LOWER_THRESHOLD = 200;   
+constexpr int HIGHER_THRESHOLD = 3900;
