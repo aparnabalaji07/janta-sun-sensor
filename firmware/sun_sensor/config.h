@@ -19,10 +19,10 @@ constexpr int LOWER_THRESHOLD = 200;
 constexpr int HIGHER_THRESHOLD = 3900;
 
 // Stepper pins
-constexpr int STEPPER_PIN1;
-constexpr int STEPPER_PIN2;
-constexpr int STEPPER_PIN3;
-constexpr int STEPPER_PIN4;
+constexpr int STEPPER_PIN1 = 1;
+constexpr int STEPPER_PIN2 = 2;
+constexpr int STEPPER_PIN3 = 3;
+constexpr int STEPPER_PIN4 = 4;
 
 // bool for if the user wants to make a new table
 constexpr bool make_table = true;
@@ -36,7 +36,7 @@ constexpr int test_degree_increment = 1;
 constexpr int tableSize = 180 / test_degree_increment;
 
 // Steps per revolution
-constexpr int stepsPerRevolution;
+constexpr int stepsPerRevolution = 0;
 
 // Calibration table array for making new tables
 struct calibrationStruct {
