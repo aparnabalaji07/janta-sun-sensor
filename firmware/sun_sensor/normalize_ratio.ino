@@ -1,11 +1,7 @@
 // Normalized Differential Ratio of 2 Photodiodes to Eliminate Everything but Intensity
 
 #include "config.h"
-#if __has_include("test_cases.h")
-  #include "testcases.h"
-#else
-  #include "../../test-data/testcases.h"
-#endif
+#include "test_cases.h"
 
 // Making these variables global so other .ino files can access it
 
