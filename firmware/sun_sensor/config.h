@@ -40,8 +40,8 @@ constexpr int stepsPerRevolution = 0;
 
 // Calibration table array for making new tables
 struct calibrationStruct {
-  double table_ratio;
   double table_degree;
+  double table_ratio;
 };
   
 calibrationStruct calibrationTable[tableSize];
