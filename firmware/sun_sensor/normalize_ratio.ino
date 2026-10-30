@@ -49,7 +49,7 @@ void testRatio() {
       }
 
       if(test_state_of_sensors == "NORMAL") {
-        test_ratio = (left - right) / (right + left);
+        test_ratio = (right - left) / (right + left); // (A - B)/(A + B), positive means right is brighter
       }
 
       // The ratio is from -100 to 100, the closer to 0 it is the closer to the sun our sensors are.
@@ -64,8 +64,8 @@ void testRatio() {
 
 
 double updateRatio() {
-  double left = readAveraged(SENSOR_A_PIN);    // Input data from left sensor
-  double right = readAveraged(SENSOR_B_PIN);  // Input data from right sensor
+  double right = readAveraged(SENSOR_A_PIN);    // Input data from left sensor
+  double left = readAveraged(SENSOR_B_PIN);  // Input data from right sensor
 
   // Checking thresholds for sensor errors
 
@@ -85,9 +85,10 @@ double updateRatio() {
     state_of_sensors = "NORMAL";
     //
   }
-  // Taking the normalized ratio of our sensor data, when ratio is positive that means left is brighter, when it's negative that means right is brighter
+  
+  // Normalized ratio (A - B)/(A + B). Positive means the right side is brighter, negative means the left side is brighter
   if(state_of_sensors == "NORMAL") {
-    ratio = (left - right) / (right + left);
+    ratio = (right - left) / (right + left);
   }
 
   return ratio;
