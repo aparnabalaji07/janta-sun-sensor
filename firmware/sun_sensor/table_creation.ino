@@ -21,18 +21,15 @@ void make_table_function() {
       int index = 0;
       Serial.print("Calibration table: \n");
 
-      // Getting the number of steps in each increment and initilizing total steps
-      double steps = round((stepsPerRevolution / 360.0) * test_degree_increment);
-      double initlizing_steps = round((stepsPerRevolution / 360.0) * (-1 * sweep_degrees));
-      double total_steps = initlizing_steps;
+      // Start half the sweep to one side so the table is centered on the sun
+      int total_steps = -sweep_steps / 2;
+      stepper_motor.step(total_steps);
 
-      stepper_motor.step(initlizing_steps);
+      // Move one step at a time from -90 to +90 degrees and record the ratio at each step
+      for(int i = 0; i <= sweep_steps; i++) {
 
-      // Incrementing through first 90 degrees (Past 90 or -90 and the sensors will likely be to dark)
-      for(int i = 0; i < sweep_degrees; i += test_degree_increment) {
-
-        // Table degrees is taking the actual degree from our total steps instead of just the intended degree
-        double table_degrees = (total_steps * (360.0 / stepsPerRevolution));
+        // Angle of this row, based on how many steps we are from the start
+        double table_degrees = total_steps * DEGREES_PER_STEP;
         r = updateRatio();
 
         // Adding data to table
@@ -42,9 +39,9 @@ void make_table_function() {
         Serial.print(calibrationTable[index].table_ratio, 4); Serial.print("},\n");
 
         // Moving motor for next run and updating index and total_steps
-        stepper_motor.step(steps);
+        stepper_motor.step(1);
         index += 1;
-        total_steps += steps;
+        total_steps += 1;
 
         delay(SAMPLE_INTERVAL_MS);
       }

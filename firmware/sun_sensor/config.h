@@ -33,13 +33,13 @@ constexpr double target_ratio = 0.0;
 
 
 
-// Increment and table size for making the table
-constexpr int test_degree_increment = 5; // How many degrees you want for each row in the table
-constexpr int sweep_degrees = 80; // How many degrees you want to cover when making a new table
-constexpr int tableSize = sweep_degrees / test_degree_increment; // 60 is the total degrees that the panel will spin to make the table.
-
-// Steps per revolution
+// Steps per revolution (check the motor datasheet, 200 means 1.8 degrees per step)
 constexpr int stepsPerRevolution = 200;
+constexpr double DEGREES_PER_STEP = 360.0 / stepsPerRevolution;
+
+// Total steps to sweep when making a new table (100 steps = 180 degrees, so -90 to +90)
+constexpr int sweep_steps = 100;
+constexpr int tableSize = sweep_steps + 1; // +1 so both ends get a row
 
 // Calibration table array for making new tables
 struct calibrationStruct {
