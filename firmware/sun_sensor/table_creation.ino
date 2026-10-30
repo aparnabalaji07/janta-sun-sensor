@@ -32,6 +32,11 @@ void make_table_function() {
         double table_degrees = total_steps * DEGREES_PER_STEP;
         r = updateRatio();
 
+        // Keep sweeping even if a reading is invalid. NAN rows mean the sensors were too dark or saturated at that angle
+        if (isnan(r)) {
+          Serial.print("Warning: invalid reading at "); Serial.print(table_degrees); Serial.print(" degrees\n");
+        }
+
         // Adding data to table
         calibrationTable[index] = {table_degrees, r};
 
