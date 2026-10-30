@@ -1,5 +1,4 @@
-// Normalized Differential Ratio of 2 Photodiodes to Eliminate Everything but Intensity
-
+// Normalized differential ratio of 2 photodiodes. Cancels out overall brightness so only the direction of the light is left
 #include "config.h"
 #if __has_include("test_cases.h")
   #include "test_cases.h"
@@ -30,7 +29,7 @@ void testRatio() {
     for(int i = 0; i < TOTAL_TEST_CASES; i++) {
       double left = RATIO_TESTCASE[i].left;
       double right = RATIO_TESTCASE[i].right;
-      double test_ratio = 0.0;
+      double test_ratio = NAN;
 
       String test_state_of_sensors;
 
@@ -64,8 +63,8 @@ void testRatio() {
 
 
 double updateRatio() {
-  double right = readAveraged(SENSOR_A_PIN);    // Input data from left sensor
-  double left = readAveraged(SENSOR_B_PIN);  // Input data from right sensor
+  double right = readAveraged(SENSOR_A_PIN);    // Input data from right sensor
+  double left = readAveraged(SENSOR_B_PIN);  // Input data from left sensor
 
   // Checking thresholds for sensor errors
 
@@ -85,7 +84,7 @@ double updateRatio() {
     state_of_sensors = "NORMAL";
     //
   }
-  
+
   // Normalized ratio (A - B)/(A + B). Positive means the right side is brighter, negative means the left side is brighter
   if(state_of_sensors == "NORMAL") {
     ratio = (right - left) / (right + left);

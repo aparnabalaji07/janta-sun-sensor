@@ -24,7 +24,8 @@ void make_table_function() {
       // Start half the sweep to one side so the table is centered on the sun
       int total_steps = -sweep_steps / 2;
       stepper_motor.step(total_steps);
-
+         delay(SAMPLE_INTERVAL_MS);
+         
       // Move one step at a time from -90 to +90 degrees and record the ratio at each step
       for(int i = 0; i <= sweep_steps; i++) {
 
@@ -44,9 +45,11 @@ void make_table_function() {
         Serial.print(calibrationTable[index].table_ratio, 4); Serial.print("},\n");
 
         // Moving motor for next run and updating index and total_steps
-        stepper_motor.step(1);
+         if (i < sweep_steps) {
+          stepper_motor.step(1);
+          total_steps += 1;
+        }
         index += 1;
-        total_steps += 1;
 
         delay(SAMPLE_INTERVAL_MS);
       }
