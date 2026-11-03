@@ -15,6 +15,9 @@ Stepper stepper_motor(stepsPerRevolution, STEPPER_PIN1, STEPPER_PIN2, STEPPER_PI
 void setup() {
   Serial.begin(SERIAL_BAUD);
 
+  // Connect to WiFi and get the UTC time (wifi_time.ino)
+  setupWiFiTime();
+
   // Initilizing stepper motor
   int test_stepper_rpm = 3;
   stepper_motor.setSpeed(test_stepper_rpm);

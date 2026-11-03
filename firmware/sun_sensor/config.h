@@ -14,6 +14,12 @@ constexpr int ADC_SAMPLES = 10;
 // Stability detection
 constexpr unsigned long STEADY_TIME_MS = 1000;
 
+// WiFi and time sync (#11). The WiFi name and password go in secrets.h
+constexpr unsigned long WIFI_CONNECT_TIMEOUT_MS = 15000;
+constexpr unsigned long TIME_SYNC_TIMEOUT_MS = 10000;
+constexpr char NTP_SERVER_1[] = "pool.ntp.org";
+constexpr char NTP_SERVER_2[] = "time.nist.gov";
+
 // Thesholds to check if sensors values are valid
 constexpr int LOWER_THRESHOLD = 200;   
 constexpr int HIGHER_THRESHOLD = 3900;
