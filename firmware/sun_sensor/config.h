@@ -18,17 +18,21 @@ constexpr unsigned long STEADY_TIME_MS = 1000;
 constexpr int LOWER_THRESHOLD = 200;   
 constexpr int HIGHER_THRESHOLD = 3900;
 
-// Stepper pins, currently just placeholders
-constexpr int STEPPER_PIN1 = 25;
-constexpr int STEPPER_PIN2 = 26;
-constexpr int STEPPER_PIN3 = 27;
-constexpr int STEPPER_PIN4 = 14;
+// Stepper driver pins (TB6600-style driver with PUL/DIR inputs)
+constexpr int STEP_PIN = 25;  // PUL on the driver
+constexpr int DIR_PIN = 26;   // DIR on the driver
+
+// Wait after each step so the motor can settle before the next one
+constexpr unsigned long STEP_DELAY_MS = 20;
+
+// Print the raw averaged A and B readings in updateRatio() for debugging
+constexpr bool PRINT_RAW_READINGS = true;
 
 // bool for if the user wants to make a new table
 bool make_table = true;
 
 // Range of what is acceptable before making table
-constexpr double EPSILON = 0.01; 
+constexpr double EPSILON = 0.05; 
 constexpr double target_ratio = 0.0;
 
 

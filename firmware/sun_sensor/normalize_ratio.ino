@@ -66,6 +66,12 @@ double updateRatio() {
   double right = readAveraged(SENSOR_A_PIN);    // Input data from right sensor
   double left = readAveraged(SENSOR_B_PIN);  // Input data from left sensor
 
+  if (PRINT_RAW_READINGS) {
+    Serial.print("Raw A (right): "); Serial.print(right);
+    Serial.print(" Raw B (left): "); Serial.print(left);
+    Serial.print(" (LOWER_THRESHOLD: "); Serial.print(LOWER_THRESHOLD); Serial.print(")\n");
+  }
+
   // Checking thresholds for sensor errors
 
   // the TOO_DARK code block will also catch any divide by 0 errors so we don't need to worry to much about it.
