@@ -39,7 +39,6 @@ bool make_table = true;
 
 // Range of what is acceptable before making table
 constexpr double EPSILON = 0.05; 
-constexpr double EPSILON = 0.01; 
 constexpr double target_ratio = 0.0;
 
 

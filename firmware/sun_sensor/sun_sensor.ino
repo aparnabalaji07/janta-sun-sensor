@@ -15,12 +15,9 @@ void setup() {
   // Stepper driver pins
   pinMode(STEP_PIN, OUTPUT);
   pinMode(DIR_PIN, OUTPUT);
+
   // Connect to WiFi and get the UTC time (wifi_time.ino)
   setupWiFiTime();
-
-  // Initilizing stepper motor
-  int test_stepper_rpm = 3;
-  stepper_motor.setSpeed(test_stepper_rpm);
 
   testRatio();
 }
