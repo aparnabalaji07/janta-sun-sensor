@@ -7,8 +7,6 @@
   #include "../../test-data/test_cases.h"
 #endif
 
-#include <Stepper.h>
-
 void make_table_function() {
   // Asking if the user wants to make a new table for interpolation
   if(make_table == true) {
@@ -23,7 +21,7 @@ void make_table_function() {
 
       // Start half the sweep to one side so the table is centered on the sun
       int total_steps = -sweep_steps / 2;
-      stepper_motor.step(total_steps);
+      stepMotor(total_steps);
          delay(SAMPLE_INTERVAL_MS);
          
       // Move one step at a time from -90 to +90 degrees and record the ratio at each step
@@ -46,7 +44,7 @@ void make_table_function() {
 
         // Moving motor for next run and updating index and total_steps
          if (i < sweep_steps) {
-          stepper_motor.step(1);
+          stepMotor(1);
           total_steps += 1;
         }
         index += 1;
@@ -54,7 +52,7 @@ void make_table_function() {
         delay(SAMPLE_INTERVAL_MS);
       }
 
-      stepper_motor.step(total_steps * -1);
+      stepMotor(total_steps * -1);
       make_table = false;
     } else {
       Serial.print("Not within range or sensors are too dark/saturated\n");

@@ -8,19 +8,16 @@
 #else
   #include "../../test-data/test_cases.h"
 #endif
-#include <Stepper.h>
-
-Stepper stepper_motor(stepsPerRevolution, STEPPER_PIN1, STEPPER_PIN2, STEPPER_PIN3, STEPPER_PIN4); // Initilizing stepper motor
 
 void setup() {
   Serial.begin(SERIAL_BAUD);
 
+  // Stepper driver pins
+  pinMode(STEP_PIN, OUTPUT);
+  pinMode(DIR_PIN, OUTPUT);
+
   // Connect to WiFi and get the UTC time (wifi_time.ino)
   setupWiFiTime();
-
-  // Initilizing stepper motor
-  int test_stepper_rpm = 3;
-  stepper_motor.setSpeed(test_stepper_rpm);
 
   testRatio();
 }
@@ -30,4 +27,17 @@ void loop() {
 
   Serial.print("Ratio: "); Serial.print(updateRatio()); Serial.print("\n");
   delay(SAMPLE_INTERVAL_MS);
+}
+
+// Moves the motor by a number of steps. Positive and negative steps turn opposite ways.
+void stepMotor(int steps) {
+  digitalWrite(DIR_PIN, steps >= 0 ? HIGH : LOW);
+  delayMicroseconds(10);  // give the driver time to see the new direction
+
+  for (int i = 0; i < abs(steps); i++) {
+    digitalWrite(STEP_PIN, HIGH);
+    delayMicroseconds(500);
+    digitalWrite(STEP_PIN, LOW);
+    delay(STEP_DELAY_MS);
+  }
 }
