@@ -1,5 +1,9 @@
 #pragma once
 
+// AWS Topics(For AWS IOT) -> Needs to swapped out on device change
+#define AWS_IOT_PUBLISH_TOPIC   "esp32/pub"
+#define AWS_IOT_SUBSCRIBE_TOPIC "esp32/sub"
+
 // Sensor pins on esp32
 constexpr int SENSOR_A_PIN = 34;
 constexpr int SENSOR_B_PIN = 35;
