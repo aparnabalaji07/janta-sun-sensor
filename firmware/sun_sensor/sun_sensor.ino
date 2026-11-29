@@ -9,6 +9,8 @@
   #include "../../test-data/test_cases.h"
 #endif
 
+String state_of_sensors = "NORMAL";
+
 void setup() {
   Serial.begin(SERIAL_BAUD);
 
@@ -25,7 +27,7 @@ void setup() {
 void loop() {
   make_table_function();
 
-  Serial.print("Ratio: "); Serial.print(updateRatio()); Serial.print("\n");
+  Serial.print("Ratio: "); Serial.print(updateRatio(state_of_sensors)); Serial.print("\n");
   delay(SAMPLE_INTERVAL_MS);
 }
 
