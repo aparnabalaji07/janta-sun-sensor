@@ -9,7 +9,6 @@
 // Making these variables global so other .ino files can access it
 
 double ratio = 0.0;
-String state_of_sensors;
 
 // Helper function that reads a pin ADC_SAMPLES times and returns the average
 double readAveraged(int pin) {
@@ -62,7 +61,7 @@ void testRatio() {
 }
 
 
-double updateRatio() {
+double updateRatio(String &state) {
   double right = readAveraged(SENSOR_A_PIN);    // Input data from right sensor
   double left = readAveraged(SENSOR_B_PIN);  // Input data from left sensor
 
@@ -77,22 +76,22 @@ double updateRatio() {
   // the TOO_DARK code block will also catch any divide by 0 errors so we don't need to worry to much about it.
   if (left <= LOWER_THRESHOLD || right <= LOWER_THRESHOLD) {
     //
-    state_of_sensors = "TOO_DARK";
+    state = "TOO_DARK";
     ratio = NAN;
     //
   } else if (left >= HIGHER_THRESHOLD || right >= HIGHER_THRESHOLD) {
     //
-    state_of_sensors = "SATURATED";
+    state = "SATURATED";
     ratio = NAN;
     //
   } else{
     //
-    state_of_sensors = "NORMAL";
+    state = "NORMAL";
     //
   }
 
   // Normalized ratio (A - B)/(A + B). Positive means the right side is brighter, negative means the left side is brighter
-  if(state_of_sensors == "NORMAL") {
+  if(state == "NORMAL") {
     ratio = (right - left) / (right + left);
   }
 
