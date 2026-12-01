@@ -31,6 +31,10 @@ constexpr int DIR_PIN = 21;   // DIR on the driver
 // Wait after each step so the motor can settle before the next one
 constexpr unsigned long STEP_DELAY_MS = 20;
 
+// Motor pulses per 1.8 degree step. 1 means the driver's switches are set to full step.
+// If the driver is set to microstepping (for example 1/2), set this to match (for example 2)
+constexpr int MICROSTEPS = 1;
+
 // Print the raw averaged A and B readings in updateRatio() for debugging
 constexpr bool PRINT_RAW_READINGS = true;
 
@@ -51,10 +55,7 @@ constexpr double DEGREES_PER_STEP = 360.0 / stepsPerRevolution;
 constexpr int sweep_steps = 100;
 constexpr int tableSize = sweep_steps + 1; // +1 so both ends get a row
 
-// Calibration table array for making new tables
-struct calibrationStruct {
-  double table_degree;
-  double table_ratio;
-};
-  
-calibrationStruct calibrationTable[tableSize];
+// Calibration table array for making new tables. Uses the same CalPoint rows as calibration.h,
+// so a measured table can go straight into ratioToAngle()
+#include "calibration.h"
+CalPoint calibrationTable[tableSize];
