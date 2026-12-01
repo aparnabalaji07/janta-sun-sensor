@@ -63,6 +63,29 @@ int main() {
   check(ratioToAngle(flat, 3, 0.1f, angle) == CalStatus::BAD_TABLE, "repeated ratio is BAD_TABLE");
   check(ratioToAngle(turns_around, 3, 0.05f, angle) == CalStatus::BAD_TABLE, "ratio turning around is BAD_TABLE");
   check(ratioToAngle(unsorted, 3, 0.1f, angle) == CalStatus::BAD_TABLE, "unsorted angles is BAD_TABLE");
+  const CalPoint nan_row[] = {{-10.0f, -0.2f}, {0.0f, NAN}, {10.0f, 0.2f}};
+  check(ratioToAngle(nan_row, 3, 0.1f, angle) == CalStatus::BAD_TABLE, "NaN row is BAD_TABLE");
+
+  // findUsableRows keeps only the part of a sweep that can be a table
+  int first = -1;
+  int length = -1;
+  // Like a real sweep: dark (NaN) at the left end, rising in the middle, flat at the right end
+  const CalPoint sweep[] = {
+    {-9.0f, NAN}, {-7.2f, -0.50f}, {-5.4f, -0.30f}, {-3.6f, -0.10f},
+    {-1.8f, 0.10f}, {0.0f, 0.30f}, {1.8f, 0.30f}, {3.6f, 0.29f}};
+  check(findUsableRows(sweep, 8, first, length) && first == 1 && length == 5, "sweep keeps the rising middle rows");
+  check(calTableIsValid(sweep + first, length), "usable rows pass the table check");
+
+  // A NaN in the middle splits the sweep, and the longer side wins
+  const CalPoint split[] = {{-3.6f, -0.3f}, {-1.8f, -0.1f}, {0.0f, NAN}, {1.8f, 0.1f}, {3.6f, 0.2f}, {5.4f, 0.3f}};
+  check(findUsableRows(split, 6, first, length) && first == 3 && length == 3, "NaN in the middle splits the run");
+
+  // Falling ratios work too (sensor sides swapped)
+  const CalPoint falling_sweep[] = {{-1.8f, 0.4f}, {0.0f, 0.0f}, {1.8f, -0.4f}};
+  check(findUsableRows(falling_sweep, 3, first, length) && first == 0 && length == 3, "falling sweep is all usable");
+
+  const CalPoint all_dark[] = {{-1.8f, NAN}, {0.0f, NAN}, {1.8f, NAN}};
+  check(!findUsableRows(all_dark, 3, first, length), "all NaN sweep has no usable rows");
 
   std::printf("\n%d failed\n", failures);
   return failures == 0 ? 0 : 1;
