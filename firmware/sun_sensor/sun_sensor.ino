@@ -17,8 +17,8 @@ void setup() {
     pinMode(DIR_PIN, OUTPUT);
   
 
-  // Connect to WiFi and get the UTC time (wifi_time.ino)
-  //setupWiFiTime();
+  // Get the UTC time over WiFi, then turn WiFi off so the sensor pins can read (wifi_time.ino)
+  setupWiFiTime();
 
   testRatio();
 }
@@ -34,7 +34,7 @@ void stepMotor(int steps) {
   digitalWrite(DIR_PIN, steps >= 0 ? HIGH : LOW);
   delayMicroseconds(10);  // give the driver time to see the new direction
 
-  for (int i = 0; i < abs(steps); i++) {
+  for (int i = 0; i < abs(steps) * MICROSTEPS; i++) {
     digitalWrite(STEP_PIN, HIGH);
     delayMicroseconds(500);
     digitalWrite(STEP_PIN, LOW);

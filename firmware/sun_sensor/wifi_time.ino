@@ -5,8 +5,10 @@
 #include "config.h"
 #if __has_include("secrets.h")
   #include "secrets.h"
+  constexpr bool HAS_WIFI_SECRETS = true;
 #else
   #include "secrets.example.h"   // fake values so the build check can compile without secrets.h
+  constexpr bool HAS_WIFI_SECRETS = false;
 #endif
 
 // Any time before this is the ESP32's default clock (it starts at 1970), so the sync has not finished yet
@@ -66,13 +68,27 @@ bool getUtcTimeString(char* buffer, size_t size) {
   return true;
 }
 
-// Startup step: connect, sync, and print the UTC time so we can check it is correct
+// The sensor pins (12 and 14 on the Janta board) share hardware with WiFi, so readings fail while WiFi is on.
+// The ESP32 keeps counting time after a sync, so we only need WiFi for a moment at startup
+void turnOffWiFi() {
+  WiFi.disconnect(true);
+  WiFi.mode(WIFI_OFF);
+}
+
+// Startup step: connect, sync, print the UTC time so we can check it is correct, then turn WiFi off
 void setupWiFiTime() {
+  if (!HAS_WIFI_SECRETS) {
+    Serial.println("No secrets.h, skipping WiFi. Running without the correct time");
+    return;
+  }
+
   if (!connectWiFi() || !syncTime()) {
     Serial.println("Running without the correct time");
+    turnOffWiFi();
     return;
   }
   char utcTime[25];
   getUtcTimeString(utcTime, sizeof(utcTime));
   Serial.print("UTC time: "); Serial.println(utcTime);
+  turnOffWiFi();
 }
