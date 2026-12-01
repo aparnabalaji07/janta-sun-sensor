@@ -13,18 +13,18 @@ void setup() {
   Serial.begin(SERIAL_BAUD);
 
   // Stepper driver pins
-  pinMode(STEP_PIN, OUTPUT);
-  pinMode(DIR_PIN, OUTPUT);
+    pinMode(STEP_PIN, OUTPUT);
+    pinMode(DIR_PIN, OUTPUT);
+  
 
   // Connect to WiFi and get the UTC time (wifi_time.ino)
-  setupWiFiTime();
+  //setupWiFiTime();
 
   testRatio();
 }
 
 void loop() {
   make_table_function();
-
   Serial.print("Ratio: "); Serial.print(updateRatio()); Serial.print("\n");
   delay(SAMPLE_INTERVAL_MS);
 }
