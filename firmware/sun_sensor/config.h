@@ -5,8 +5,8 @@
 #define AWS_IOT_SUBSCRIBE_TOPIC "esp32/sub"
 
 // Sensor pins on esp32
-constexpr int SENSOR_A_PIN = 34;
-constexpr int SENSOR_B_PIN = 35;
+constexpr int SENSOR_A_PIN = 12;
+constexpr int SENSOR_B_PIN = 14;
 
 // Serial baud rate
 constexpr int SERIAL_BAUD = 115200;
@@ -29,8 +29,8 @@ constexpr int LOWER_THRESHOLD = 200;
 constexpr int HIGHER_THRESHOLD = 3900;
 
 // Stepper driver pins (TB6600-style driver with PUL/DIR inputs)
-constexpr int STEP_PIN = 25;  // PUL on the driver
-constexpr int DIR_PIN = 26;   // DIR on the driver
+constexpr int STEP_PIN = 18;  // PUL on the driver
+constexpr int DIR_PIN = 21;   // DIR on the driver
 
 // Wait after each step so the motor can settle before the next one
 constexpr unsigned long STEP_DELAY_MS = 20;
@@ -39,7 +39,7 @@ constexpr unsigned long STEP_DELAY_MS = 20;
 constexpr bool PRINT_RAW_READINGS = true;
 
 // bool for if the user wants to make a new table
-bool make_table = true;
+bool make_table = false;
 
 // Range of what is acceptable before making table
 constexpr double EPSILON = 0.05; 
