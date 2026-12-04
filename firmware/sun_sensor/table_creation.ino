@@ -10,17 +10,17 @@
 void make_table_function() {
   // Asking if the user wants to make a new table for interpolation
   if(make_table == true) {
-    double r = updateRatio(); // Running function to get current ratio
+    double r = updateRatio(state_of_sensors); // Running function to get current ratio
+    int total_steps = 0;
     
     // Checking if our ratio is with the range of epsilon(in config.h) of our target ratio(0.0)
     if(fabs(r - target_ratio) <= EPSILON) {
-
       // Setting up the index and formatting for our table
       int index = 0;
       Serial.print("Calibration table: \n");
 
       // Start half the sweep to one side so the table is centered on the sun
-      int total_steps = -sweep_steps / 2;
+      total_steps = -sweep_steps / 2;
       stepMotor(total_steps);
          delay(SAMPLE_INTERVAL_MS);
          
@@ -29,7 +29,7 @@ void make_table_function() {
 
         // Angle of this row, based on how many steps we are from the start
         double table_degrees = total_steps * DEGREES_PER_STEP;
-        r = updateRatio();
+        r = updateRatio(state_of_sensors);
 
         // Adding data to table
         calibrationTable[index] = {(float)table_degrees, (float)r};
@@ -44,7 +44,7 @@ void make_table_function() {
         }
 
         // Moving motor for next run and updating index and total_steps
-         if (i < sweep_steps) {
+        if (i < sweep_steps) {
           stepMotor(1);
           total_steps += 1;
         }
