@@ -25,6 +25,12 @@ void setup() {
 
 void loop() {
   make_table_function();
+
+  // Type z in the Serial Monitor to turn the panel toward the light (rotate_to_zero.ino)
+  if (Serial.available() && Serial.read() == 'z') {
+    rotateToZero();
+  }
+
   Serial.print("Ratio: "); Serial.print(updateRatio()); Serial.print("\n");
   delay(SAMPLE_INTERVAL_MS);
 }

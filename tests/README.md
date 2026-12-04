@@ -17,6 +17,8 @@ Run these from the repo root (the `janta-sun-sensor` folder). The program goes i
 mkdir -p build
 g++ -std=c++17 -Wall -I firmware/sun_sensor tests/test_calibration.cpp -o build/test_calibration
 ./build/test_calibration
+g++ -std=c++17 -Wall -I firmware/sun_sensor tests/test_rotate_to_zero.cpp -o build/test_rotate_to_zero
+./build/test_rotate_to_zero
 ```
 
 Each test prints `PASS` or `FAIL`, and the last line shows how many failed. The program exits with 0 when everything passes, so the build check can use it later.
@@ -24,3 +26,4 @@ Each test prints `PASS` or `FAIL`, and the last line shows how many failed. The 
 ## Test files
 
 - `test_calibration.cpp` tests the calibration table and interpolation in `firmware/sun_sensor/calibration.h` (#4)
+- `test_rotate_to_zero.cpp` tests turning the panel toward the light with a simulated panel, for `firmware/sun_sensor/rotate_to_zero.h` (#14)
