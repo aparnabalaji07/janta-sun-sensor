@@ -1,8 +1,8 @@
 #pragma once
 
-// Sensor pins on esp32
-constexpr int SENSOR_A_PIN = 12;
-constexpr int SENSOR_B_PIN = 14;
+// Sensor pins on the Janta board
+constexpr int SENSOR_A_PIN = 14;   // right sensor
+constexpr int SENSOR_B_PIN = 12;   // left sensor
 
 // Serial baud rate
 constexpr int SERIAL_BAUD = 115200;
@@ -25,15 +25,16 @@ constexpr int LOWER_THRESHOLD = 200;
 constexpr int HIGHER_THRESHOLD = 3900;
 
 // Stepper driver pins (TB6600-style driver with PUL/DIR inputs)
-constexpr int STEP_PIN = 18;  // PUL on the driver
-constexpr int DIR_PIN = 21;   // DIR on the driver
+constexpr int STEP_PIN = 10;  // PUL on the driver
+constexpr int DIR_PIN = 11;   // DIR on the driver
 
 // Wait after each step so the motor can settle before the next one
 constexpr unsigned long STEP_DELAY_MS = 20;
 
 // Motor pulses per 1.8 degree step. 1 means the driver's switches are set to full step.
 // If the driver is set to microstepping (for example 1/2), set this to match (for example 2)
-constexpr int MICROSTEPS = 1;
+// 8 matches the driver set to 1600 pulses per turn
+constexpr int MICROSTEPS = 8;
 
 // Print the raw averaged A and B readings in updateRatio() for debugging
 constexpr bool PRINT_RAW_READINGS = true;
@@ -50,6 +51,12 @@ constexpr double target_ratio = 0.0;
 // Steps per revolution (check the motor datasheet, 200 means 1.8 degrees per step)
 constexpr int stepsPerRevolution = 200;
 constexpr double DEGREES_PER_STEP = 360.0 / stepsPerRevolution;
+
+// Rotate to zero (#14). It stops when the ratio is within ZERO_BAND of 0
+constexpr double ZERO_BAND = 0.05;
+constexpr int MAX_STEPS_PER_MOVE = 10;     // 18 degrees at most before checking the sensors again
+constexpr int MAX_STEPS_FROM_START = 50;   // 90 degrees each way, so the panel cannot pull on its wires
+constexpr int MAX_MOVES = 40;
 
 // Total steps to sweep when making a new table (100 steps = 180 degrees, so -90 to +90)
 constexpr int sweep_steps = 100;
